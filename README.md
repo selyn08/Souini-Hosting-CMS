@@ -76,3 +76,44 @@ Failure to delete these files leaves your website vulnerable.
 ---
 
 Thank you for using Souini Hosting CMS!
+
+---
+
+## Running with Docker (Recommended)
+
+For a quick and easy setup, you can use Docker and Docker Compose.
+
+### Prerequisites
+
+-   Docker
+-   Docker Compose
+
+### Instructions
+
+1.  **Start the services:**
+    Open a terminal in the project root and run the following command:
+    ```bash
+    docker-compose up -d --build
+    ```
+    This will build the PHP image and start the web and database containers in the background.
+
+2.  **Import the Database Structure:**
+    Wait a few moments for the database container to initialize. Then, run this command to import the `database.sql` file into the `db` container:
+    ```bash
+    docker-compose exec -T db mysql -uroot -prootpassword souini_cms < database.sql
+    ```
+
+3.  **Access the Website:**
+    The website should now be running at `http://localhost:8080`.
+
+4.  **Create Your Admin User:**
+    Navigate to `http://localhost:8080/setup_admin.php` in your browser. This will create the default admin user (`admin` / `password`).
+
+5.  **Secure Your Installation:**
+    For security, you should delete `setup_admin.php` and `database.sql` from your local project files after setup is complete.
+
+6.  **Stopping the Services:**
+    To stop the containers, run:
+    ```bash
+    docker-compose down
+    ```
